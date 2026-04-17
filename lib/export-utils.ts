@@ -9,6 +9,44 @@ export interface ContactExportData {
   accountManager: string;
 }
 
+function escapeCsvCell(value: string): string {
+  if (/[",\r\n]/.test(value)) {
+    return `"${value.replace(/"/g, '""')}"`;
+  }
+  return value;
+}
+
+/** Download contacts as a CSV file (browser). */
+export function exportToCSV(
+  data: ContactExportData[],
+  filename: string = 'clientele',
+) {
+  const header = ['Name', 'Email', 'Phone', 'Birthday', 'Client', 'Account Manager'];
+  const lines = [
+    header.map(escapeCsvCell).join(','),
+    ...data.map((row) =>
+      [
+        row.name,
+        row.email,
+        row.phone,
+        row.birthday,
+        row.client,
+        row.accountManager,
+      ]
+        .map(escapeCsvCell)
+        .join(','),
+    ),
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const name = filename.endsWith('.csv') ? filename : `${filename}.csv`;
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  link.href = url;
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 export const exportToXLSX = async (
   data: ContactExportData[],
   filename: string = 'clientele.xlsx',

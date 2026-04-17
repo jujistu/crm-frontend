@@ -39,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en' className='bg-background'>
-      <body className='font-sans antialiased'>
+      <body className='font-sans antialiased flex flex-col min-h-screen pb-16'>
         <AuthProvider>
           {children}
           <Footer />

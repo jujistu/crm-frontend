@@ -56,16 +56,17 @@ export default function Sidebar() {
     <div className='w-64 bg-sidebar border-r border-sidebar-border flex flex-col'>
       {/* Logo */}
       <div className='p-6 border-b border-sidebar-border'>
-        <div className='flex items-center gap-3'>
+        <div className='flex flex-col items-center gap-1'>
           <Image
             src='/edgenettt.png'
             alt='EdgeNet Consulting'
-            width={110}
+            width={150}
             height={110}
           />
           <div>
-            <h1 className='font-bold text-sidebar-foreground'>EdgeNet</h1>
-            <p className='text-xs text-sidebar-accent-foreground'>Clientele</p>
+            <p className='text-sm text-sidebar-accent-foreground'>
+              Clientele Management System
+            </p>
           </div>
         </div>
       </div>

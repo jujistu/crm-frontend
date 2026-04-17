@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth-context';
 import { toast } from 'sonner';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -21,7 +22,7 @@ export default function LoginPage() {
     }
   }, [authLoading, isAuthenticated, router]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
 
@@ -37,25 +38,30 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary mb-4">
-            <span className="text-xl font-bold text-primary-foreground">E</span>
-          </div>
-          <h1 className="text-3xl font-bold text-foreground">EdgeNet CRM</h1>
-          <p className="text-sm text-muted-foreground mt-1">Internal Dashboard</p>
+    <div className='min-h-screen bg-linear-to-br from-primary/5 via-background to-secondary/5 flex items-center justify-center p-4'>
+      <div className='w-full max-w-md'>
+        <div className='mb-8 text-center flex flex-col items-center justify-center'>
+          <Image
+            src='/edgenettt.png'
+            alt='EdgeNet Consulting'
+            width={200}
+            height={200}
+          />
+
+          <p className='text-sm text-foreground mt-1'>
+            Clientele Management System
+          </p>
         </div>
 
-        <Card className="p-6 border-0 shadow-lg">
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <Card className='p-6 border-0 shadow-lg'>
+          <form onSubmit={handleSubmit} className='space-y-4'>
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
+              <label className='block text-sm font-medium text-foreground mb-2'>
                 Email
               </label>
               <Input
-                type="email"
-                placeholder="your@email.com"
+                type='email'
+                placeholder='your@email.com'
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -64,12 +70,12 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
+              <label className='block text-sm font-medium text-foreground mb-2'>
                 Password
               </label>
               <Input
-                type="password"
-                placeholder="••••••••"
+                type='password'
+                placeholder='••••••••'
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -78,15 +84,15 @@ export default function LoginPage() {
             </div>
 
             <Button
-              type="submit"
-              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+              type='submit'
+              className='w-full bg-primary hover:bg-primary/90 text-primary-foreground'
               disabled={isLoading}
             >
               {isLoading ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
 
-          <p className="text-xs text-muted-foreground text-center mt-4">
+          <p className='text-xs text-muted-foreground text-center mt-4'>
             Sign in with a seeded or imported account from the backend setup.
           </p>
         </Card>
