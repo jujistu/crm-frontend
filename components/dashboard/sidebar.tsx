@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BarChart3, Users, Contact, LogOut, Home } from 'lucide-react';
+import { BarChart3, Users, Contact, LogOut, Home, Users2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth-context';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -35,6 +36,11 @@ export default function Sidebar() {
       icon: Contact,
     },
     {
+      name: 'Clientele',
+      href: '/dashboard/clientele',
+      icon: Users2,
+    },
+    {
       name: 'Analytics',
       href: '/dashboard/analytics',
       icon: BarChart3,
@@ -47,22 +53,25 @@ export default function Sidebar() {
   };
 
   return (
-    <div className="w-64 bg-sidebar border-r border-sidebar-border flex flex-col">
+    <div className='w-64 bg-sidebar border-r border-sidebar-border flex flex-col'>
       {/* Logo */}
-      <div className="p-6 border-b border-sidebar-border">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-sidebar-primary flex items-center justify-center">
-            <span className="font-bold text-sidebar-primary-foreground">E</span>
-          </div>
+      <div className='p-6 border-b border-sidebar-border'>
+        <div className='flex items-center gap-3'>
+          <Image
+            src='/edgenettt.png'
+            alt='EdgeNet Consulting'
+            width={110}
+            height={110}
+          />
           <div>
-            <h1 className="font-bold text-sidebar-foreground">EdgeNet</h1>
-            <p className="text-xs text-sidebar-accent-foreground">CRM</p>
+            <h1 className='font-bold text-sidebar-foreground'>EdgeNet</h1>
+            <p className='text-xs text-sidebar-accent-foreground'>Clientele</p>
           </div>
         </div>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-4 py-6 space-y-2">
+      <nav className='flex-1 px-4 py-6 space-y-2'>
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href, item.exact);
@@ -77,33 +86,33 @@ export default function Sidebar() {
                   : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
               }`}
             >
-              <Icon className="w-5 h-5" />
-              <span className="text-sm font-medium">{item.name}</span>
+              <Icon className='w-5 h-5' />
+              <span className='text-sm font-medium'>{item.name}</span>
             </Link>
           );
         })}
       </nav>
 
       {/* User Info & Logout */}
-      <div className="p-4 border-t border-sidebar-border space-y-3">
-        <div className="px-4 py-3 rounded-lg bg-sidebar-accent/30">
-          <p className="text-xs text-sidebar-accent-foreground uppercase font-semibold">
+      <div className='p-4 border-t border-sidebar-border space-y-3'>
+        <div className='px-4 py-3 rounded-lg bg-sidebar-accent/30'>
+          <p className='text-xs text-sidebar-accent-foreground uppercase font-semibold'>
             {user?.role || 'User'}
           </p>
-          <p className="text-sm font-medium text-sidebar-foreground truncate">
+          <p className='text-sm font-medium text-sidebar-foreground truncate'>
             {user?.name}
           </p>
-          <p className="text-xs text-sidebar-accent-foreground truncate">
+          <p className='text-xs text-sidebar-accent-foreground truncate'>
             {user?.email}
           </p>
         </div>
 
         <Button
-          variant="outline"
-          className="w-full gap-2"
+          variant='outline'
+          className='w-full gap-2'
           onClick={handleLogout}
         >
-          <LogOut className="w-4 h-4" />
+          <LogOut className='w-4 h-4' />
           <span>Logout</span>
         </Button>
       </div>

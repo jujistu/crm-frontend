@@ -1,16 +1,17 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import { Toaster } from '@/components/ui/sonner'
-import { AuthProvider } from '@/lib/auth-context'
-import './globals.css'
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { Toaster } from '@/components/ui/sonner';
+import { AuthProvider } from '@/lib/auth-context';
+import './globals.css';
+import { Footer } from '@/components/common/footer';
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const _geist = Geist({ subsets: ['latin'] });
+const _geistMono = Geist_Mono({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'EdgeNet CRM',
-  description: 'Internal CRM Dashboard',
+  title: 'EdgeNet Consulting Clientele',
+  description: 'Clientele management system for EdgeNet Consulting',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -29,22 +30,23 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-background">
-      <body className="font-sans antialiased">
+    <html lang='en' className='bg-background'>
+      <body className='font-sans antialiased'>
         <AuthProvider>
           {children}
+          <Footer />
           <Toaster />
         </AuthProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
-  )
+  );
 }

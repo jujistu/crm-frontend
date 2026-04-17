@@ -109,91 +109,144 @@ export default function ContactsPage() {
     (c) =>
       c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       c.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      c.client.name.toLowerCase().includes(searchTerm.toLowerCase())
+      c.client.name.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className='p-6 space-y-6'>
+      <div className='flex items-center justify-between'>
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Contacts</h1>
-          <p className="text-muted-foreground mt-1">Manage all your contacts and their information</p>
+          <h1 className='text-3xl font-bold text-foreground'>Contacts</h1>
+          <p className='text-muted-foreground mt-1'>
+            Manage all your contacts and their information
+          </p>
         </div>
         {canEdit && (
-          <Button onClick={() => { setEditingContact(null); setShowModal(true); }} className="gap-2 bg-primary hover:bg-primary/90">
-            <Plus className="w-4 h-4" /> New Contact
+          <Button
+            onClick={() => {
+              setEditingContact(null);
+              setShowModal(true);
+            }}
+            className='gap-2 bg-primary hover:bg-primary/90'
+          >
+            <Plus className='w-4 h-4' /> New Contact
           </Button>
         )}
       </div>
 
-      <Card className="p-4 border-0 shadow-md">
-        <div className="flex items-center gap-2 bg-input rounded-lg px-3 py-2">
-          <Search className="w-4 h-4 text-muted-foreground" />
+      <Card className='p-4 border-0 shadow-md'>
+        <div className='flex items-center gap-2 bg-input rounded-lg px-3 py-2'>
+          <Search className='w-4 h-4 text-muted-foreground' />
           <Input
-            type="text"
-            placeholder="Search contacts by name, email, or company..."
+            type='text'
+            placeholder='Search contacts by name, email, or company...'
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="border-0 bg-transparent outline-none"
+            className='border-0 bg-transparent outline-none'
           />
         </div>
       </Card>
 
       {isLoading ? (
-        <div className="space-y-3">
-          {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-20" />)}
+        <div className='space-y-3'>
+          {[...Array(5)].map((_, i) => (
+            <Skeleton key={i} className='h-20' />
+          ))}
         </div>
       ) : filteredContacts.length === 0 ? (
-        <Card className="p-12 border-0 shadow-md text-center">
-          <div className="text-muted-foreground">
-            <p className="mb-2">No contacts found</p>
+        <Card className='p-12 border-0 shadow-md text-center'>
+          <div className='text-muted-foreground'>
+            <p className='mb-2'>No contacts found</p>
             {canEdit && (
-              <Button variant="outline" onClick={() => { setEditingContact(null); setShowModal(true); }}>
+              <Button
+                variant='outline'
+                onClick={() => {
+                  setEditingContact(null);
+                  setShowModal(true);
+                }}
+              >
                 Create your first contact
               </Button>
             )}
           </div>
         </Card>
       ) : (
-        <div className="grid gap-4">
+        <div className='grid gap-4'>
           {filteredContacts.map((contact) => (
-            <Card key={contact.id} className="p-5 border-0 shadow-md hover:shadow-lg transition-shadow">
-              <div className="flex items-start justify-between">
-                <div className="flex-1 space-y-3">
+            <Card
+              key={contact.id}
+              className='p-5 border-0 shadow-md hover:shadow-lg transition-shadow'
+            >
+              <div className='flex items-start justify-between'>
+                <div className='flex-1 space-y-3'>
                   <div>
-                    <h3 className="font-bold text-lg text-foreground">{contact.name}</h3>
-                    {contact.title && <p className="text-sm text-muted-foreground">{contact.title}</p>}
+                    <h3 className='font-bold text-lg text-foreground'>
+                      {contact.name}
+                    </h3>
+                    {contact.title && (
+                      <p className='text-sm text-muted-foreground'>
+                        {contact.title}
+                      </p>
+                    )}
                   </div>
-                  <div className="flex flex-wrap gap-3">
+                  <div className='flex flex-wrap gap-3'>
                     {contact.email && (
-                      <a href={`mailto:${contact.email}`} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                        <Mail className="w-4 h-4" /> {contact.email}
+                      <a
+                        href={`mailto:${contact.email}`}
+                        className='flex items-center gap-1 text-sm text-primary hover:underline'
+                      >
+                        <Mail className='w-4 h-4' /> {contact.email}
                       </a>
                     )}
                     {contact.phone && (
-                      <a href={`tel:${contact.phone}`} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                        <Phone className="w-4 h-4" /> {contact.phone}
+                      <a
+                        href={`tel:${contact.phone}`}
+                        className='flex items-center gap-1 text-sm text-primary hover:underline'
+                      >
+                        <Phone className='w-4 h-4' /> {contact.phone}
                       </a>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <Badge variant="secondary" className="bg-secondary/20">{contact.client.name}</Badge>
+                  <div className='flex items-center gap-2 flex-wrap'>
+                    <Badge
+                      variant='secondary'
+                      className='bg-secondary text-white font-bold'
+                    >
+                      {contact.client.name}
+                    </Badge>
                     {contact.birthday && (
-                      <Badge variant="outline" className="gap-1 border-accent/30 text-accent">
-                        <Cake className="w-3 h-3" />
-                        {new Date(contact.birthday).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                      <Badge
+                        variant='outline'
+                        className='gap-1 border-accent/30 text-accent'
+                      >
+                        <Cake className='w-3 h-3' />
+                        {new Date(contact.birthday).toLocaleDateString(
+                          'en-US',
+                          { month: 'short', day: 'numeric' },
+                        )}
                       </Badge>
                     )}
                   </div>
                 </div>
                 {canEdit && (
-                  <div className="flex gap-2 ml-4">
-                    <Button size="sm" variant="outline" onClick={() => { setEditingContact(contact); setShowModal(true); }}>
-                      <Edit className="w-4 h-4" />
+                  <div className='flex gap-2 ml-4'>
+                    <Button
+                      size='sm'
+                      variant='outline'
+                      onClick={() => {
+                        setEditingContact(contact);
+                        setShowModal(true);
+                      }}
+                    >
+                      <Edit className='w-4 h-4' />
                     </Button>
-                    <Button size="sm" variant="outline" className="text-destructive hover:text-destructive"
-                      onClick={() => setDeleteId(contact.id)}>
-                      <Trash2 className="w-4 h-4" />
+                    <Button
+                      size='sm'
+                      variant='outline'
+                      className='text-destructive hover:text-destructive'
+                      onClick={() => setDeleteId(contact.id)}
+                    >
+                      <Trash2 className='w-4 h-4' />
                     </Button>
                   </div>
                 )}
@@ -206,15 +259,18 @@ export default function ContactsPage() {
       {showModal && (
         <ContactFormModal
           contact={editingContact}
-          onClose={() => { setShowModal(false); setEditingContact(null); }}
+          onClose={() => {
+            setShowModal(false);
+            setEditingContact(null);
+          }}
           onSave={handleSaveContact}
         />
       )}
 
       {deleteId && (
         <DeleteConfirmDialog
-          title="Delete Contact"
-          description="Are you sure you want to delete this contact? This action cannot be undone."
+          title='Delete Contact'
+          description='Are you sure you want to delete this contact? This action cannot be undone.'
           onConfirm={handleDelete}
           onCancel={() => setDeleteId(null)}
         />

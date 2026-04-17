@@ -1,284 +1,212 @@
 # EdgeNet CRM Dashboard
 
-A modern, full-featured internal CRM dashboard built with Next.js, React, and Tailwind CSS. Manage clients, contacts, and track upcoming birthdays.
+A modern internal CRM dashboard built with Next.js, React, and Tailwind CSS. Manage clients and contacts, track upcoming birthdays, and review simple analytics.
 
 ## Features
 
-✨ **Core Features:**
-- 🔐 **Authentication** - Secure login with JWT tokens
-- 👥 **Client Management** - Create, read, update, and delete clients
-- 📇 **Contact Management** - Manage multiple contacts per client
-- 🎂 **Birthday Tracking** - View upcoming birthdays in the next 30 days
-- 📊 **Analytics Dashboard** - Visualize client and contact data
-- 🔒 **Role-Based Access Control** - Different permissions for Admin, Account Manager, and Staff roles
+**Core capabilities**
+
+- **Authentication** — Login with JWT; session restored from `localStorage` on reload
+- **Client management** — List, search, create, update, and delete clients; assign account managers
+- **Contact management** — Contacts per client with optional birthday, email, and phone
+- **Birthday tracking** — Dashboard widget for birthdays in the next 30 days
+- **Analytics** — Charts and summaries derived from client and contact data
+- **Role-based UI** — Admin, Account Manager, and Staff roles (enforced in the UI based on the signed-in user)
 
 ## Design
 
-- **Modern Blue Theme** - Professional blue color scheme matching EdgeNet branding
-- **Responsive Layout** - Works seamlessly on desktop, tablet, and mobile devices
-- **Clean UI** - Minimalist design with intuitive navigation
-- **Dark Mode Ready** - Full light/dark theme support
+- **Blue-focused theme** — Primary palette aligned with EdgeNet-style branding (`globals.css` design tokens)
+- **Responsive layout** — Dashboard shell with sidebar and scrollable main content
+- **shadcn/ui-style components** — Radix primitives under `components/ui/` (see `components.json`)
 
 ## Tech Stack
 
-- **Frontend**: Next.js 16, React 19, TypeScript
-- **Styling**: Tailwind CSS, shadcn/ui components
-- **Charts**: Recharts for data visualization
-- **Icons**: Lucide React
-- **Notifications**: Sonner toast notifications
-- **HTTP Client**: Fetch API with custom APIClient
+| Area | Stack |
+|------|--------|
+| Framework | [Next.js 16](https://nextjs.org/), React 19, TypeScript |
+| Styling | Tailwind CSS 4 (`@import 'tailwindcss'`), `tw-animate-css` |
+| Forms | React Hook Form, Zod, `@hookform/resolvers` |
+| UI | Radix UI, Lucide icons, Sonner toasts |
+| Charts | Recharts |
+| Dates | date-fns, react-day-picker |
+| Analytics | `@vercel/analytics` (loaded in production only) |
+| HTTP | Native `fetch` via `lib/api-client.ts` |
+
+A `ThemeProvider` wrapper (`components/theme-provider.tsx`, `next-themes`) is included for projects that want a theme toggle; the root layout currently uses `AuthProvider` and global CSS tokens only.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ or pnpm
+- **Node.js** 18+ (22+ matches local `@types/node`)
+- **pnpm** (recommended; npm/yarn work if you adjust commands)
 
 ### Installation
 
-1. **Clone the repository**
+1. **Get the code**
+
+Clone with Git, or download and unpack the archive. Then open a terminal in the **project root**—the directory that contains `package.json`.
+
 ```bash
 git clone <repository-url>
-cd crm-dashboard
 ```
 
+By default, `git clone` creates a new folder (often named after the repository). Change into that folder, or use your own path if you cloned into one.
+
 2. **Install dependencies**
+
 ```bash
 pnpm install
 ```
 
-3. **Set up environment variables**
+3. **Environment variables**
 
-Create a `.env.local` file in the project root:
+Create `.env.local` in the project root:
 
 ```env
-# API Configuration
+# Base URL for the backend API (must include the /api prefix your server uses)
 NEXT_PUBLIC_API_URL=http://localhost:3001/api
 ```
 
-4. **Start the development server**
+The client builds request URLs as `` `${NEXT_PUBLIC_API_URL}${endpoint}` `` (for example `/auth/login` → `http://localhost:3001/api/auth/login` when using the value above).
+
+4. **Run the dev server**
+
 ```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
+
+### Scripts
+
+| Command | Description |
+|---------|-------------|
+| `pnpm dev` | Next.js development server |
+| `pnpm build` | Production build |
+| `pnpm start` | Start production server (after `build`) |
+| `pnpm lint` | ESLint (`eslint .`) — ensure ESLint is installed/configured in your environment |
 
 ## Project Structure
 
 ```
 ├── app/
-│   ├── layout.tsx              # Root layout with auth provider
-│   ├── page.tsx                # Home/redirect page
-│   ├── login/
-│   │   └── page.tsx            # Login page
-│   ├── dashboard/
-│   │   ├── layout.tsx          # Dashboard layout with sidebar
-│   │   ├── page.tsx            # Main dashboard with birthday widget
-│   │   ├── clients/
-│   │   │   └── page.tsx        # Clients management page
-│   │   ├── contacts/
-│   │   │   └── page.tsx        # Contacts management page
-│   │   └── analytics/
-│   │       └── page.tsx        # Analytics & reports page
-│   └── globals.css             # Global styles with blue theme
+│   ├── layout.tsx                 # Root layout: fonts, AuthProvider, Toaster, prod Analytics
+│   ├── page.tsx                   # Entry / redirect behavior
+│   ├── globals.css                # Tailwind 4 + CSS variables (light/dark token sets)
+│   ├── login/page.tsx
+│   └── dashboard/
+│       ├── layout.tsx             # Auth gate + sidebar + header shell
+│       ├── page.tsx               # Dashboard home + birthday widget
+│       ├── clients/page.tsx
+│       ├── contacts/page.tsx
+│       └── analytics/page.tsx
 │
 ├── components/
-│   ├── dashboard/
-│   │   ├── sidebar.tsx         # Navigation sidebar
-│   │   └── header.tsx          # Page header
-│   ├── clients/
-│   │   └── client-form-modal.tsx   # Client creation/edit form
-│   ├── contacts/
-│   │   └── contact-form-modal.tsx  # Contact creation/edit form
-│   ├── common/
-│   │   └── delete-confirm-dialog.tsx # Delete confirmation dialog
-│   └── ui/                     # shadcn/ui components
+│   ├── dashboard/                 # sidebar, header
+│   ├── clients/client-form-modal.tsx
+│   ├── contacts/contact-form-modal.tsx
+│   ├── common/delete-confirm-dialog.tsx
+│   ├── theme-provider.tsx         # next-themes (optional integration)
+│   └── ui/                        # Shared UI primitives
 │
+├── hooks/                         # e.g. use-mobile, toast helpers
 ├── lib/
-│   ├── api-client.ts           # API client with all endpoints
-│   ├── auth-context.tsx        # Authentication context & hooks
-│   └── utils.ts                # Utility functions
+│   ├── api-client.ts              # Fetch wrapper, endpoints, 401 handling
+│   ├── auth-context.tsx           # Auth state, login/logout, useAuth()
+│   └── utils.ts
 │
-└── public/                      # Static assets
+├── public/                        # Icons and static assets
+└── components.json                # shadcn/ui configuration
 ```
 
-## Key Components
+## Key modules
 
 ### Authentication (`lib/auth-context.tsx`)
-- Manages user login/logout
-- Stores JWT tokens in localStorage
-- Provides `useAuth()` hook for components
-- Handles protected routes
 
-### API Client (`lib/api-client.ts`)
-Handles all API communication:
-- Authentication endpoints
-- Client CRUD operations
-- Contact management
-- Activity logging
-- Birthday tracking
+- Restores `authToken` and `user` from `localStorage` on load
+- `login()` calls the API and persists token + user; tolerates several response shapes (`accessToken`, `access_token`, `token`, nested `user`, etc.)
+- `logout()` clears storage and notifies listeners
+- `useAuth()` exposes `user`, `isAuthenticated`, `isLoading`, `login`, `logout`
+- Dashboard `layout.tsx` redirects unauthenticated users to `/login`
 
-### Dashboard Features
+### API client (`lib/api-client.ts`)
 
-#### Main Dashboard (`app/dashboard/page.tsx`)
-- **Stats Cards**: Total clients, contacts, and upcoming birthdays
-- **Upcoming Birthdays Widget**: Shows next 30 days of birthdays with:
-  - Contact name and job title
-  - Client association
-  - Days until birthday
-  - Birthday date formatted
+- Sends `Authorization: Bearer <token>` when a token exists
+- On **401**, clears stored auth and throws `UnauthorizedError`
+- Dispatches `AUTH_STATE_CHANGED_EVENT` when auth is cleared so the UI can stay in sync
+- `setToken` is a no-op kept for compatibility; the client always reads the token from `localStorage`
 
-#### Clients Management (`app/dashboard/clients/page.tsx`)
-- List all clients with search functionality
-- Create/edit/delete clients
-- Assign account managers
-- View contact count per client
-- Role-based permissions
-
-#### Contacts Management (`app/dashboard/contacts/page.tsx`)
-- List all contacts with advanced search
-- Create/edit/delete contacts
-- Manage contact details (name, title, email, phone)
-- **Birthday tracking** with date picker
-- Associate contacts with clients
-- Quick email/phone links
-
-#### Analytics Dashboard (`app/dashboard/analytics/page.tsx`)
-- Contacts distribution by client (bar chart)
-- Top clients list
-- Detailed client statistics
-- Visual representation of data with Recharts
-
-## API Endpoints Integration
-
-The app integrates with these NestJS backend endpoints:
+**Endpoints used** (paths are relative to `NEXT_PUBLIC_API_URL`):
 
 ```
-Authentication:
-POST /api/auth/login
+POST   /auth/login
 
-Users:
-GET /api/users
-GET /api/users/:id
-PATCH /api/users/:id
-DELETE /api/users/:id
+GET    /users?page=&limit=&search=
+POST   /users
+GET    /users/:id
+PATCH  /users/:id
+DELETE /users/:id
 
-Clients:
-POST /api/clients
-GET /api/clients?page=1&limit=20&search=acme
-GET /api/clients/:id
-PATCH /api/clients/:id
-DELETE /api/clients/:id
+GET    /clients?page=&limit=&search=
+POST   /clients
+GET    /clients/:id
+PATCH  /clients/:id
+DELETE /clients/:id
 
-Contacts:
-POST /api/contacts
-GET /api/clients/:clientId/contacts
-GET /api/contacts/:id
-PATCH /api/contacts/:id
-DELETE /api/contacts/:id
+GET    /clients/:clientId/contacts
+POST   /contacts
+GET    /contacts/:id
+PATCH  /contacts/:id
+DELETE /contacts/:id
 
-Activity Logs:
-GET /api/activity-logs
+GET    /activity-logs?page=&limit=&search=
 ```
 
-## Authentication & Authorization
+The backend is expected to match this contract (for example a NestJS app under the same `/api` prefix).
 
-### Roles
-- **ADMIN**: Full access to all features
-- **ACCOUNT_MANAGER**: Manage assigned clients and contacts
-- **STAFF**: Read-only access
+## Roles (frontend)
 
-### Protected Routes
-All dashboard routes require authentication. Unauthenticated users are redirected to `/login`.
+| Role | Typical use in UI |
+|------|-------------------|
+| `ADMIN` | Full management actions |
+| `ACCOUNT_MANAGER` | Manage assigned clients and contacts |
+| `STAFF` | Read-oriented access where implemented |
 
-### Login Credentials
-Use a backend-seeded or imported user account. The frontend does not create demo users on its own.
+Authorization rules are ultimately enforced by the API; the UI mirrors role checks where implemented on each page.
 
-## Birthday Tracking
+## Birthday tracking
 
-The dashboard features a smart birthday tracking system:
+- Optional `birthday` on contacts (create/edit in the contact form)
+- Dashboard lists upcoming birthdays within 30 days with client context and “days until” / “Today!” style messaging
 
-- **Upcoming Birthdays Widget**: Shows all birthdays in the next 30 days
-- **Smart Date Calculation**: Handles birthdays for the current and next year
-- **Contact Details**: Display contact name, job title, and client information
-- **Visual Indicators**: Days remaining and "Today!" badge for immediate birthdays
-- **Add Birthday**: Optional birthday field when creating/editing contacts
+## Development notes
 
-## Theme Colors
+1. Add or change API calls in `lib/api-client.ts`
+2. Prefer existing `components/ui/*` patterns for new UI
+3. Use `useAuth()` for user identity and role checks
+4. Surface failures with Sonner (`toast` / `<Toaster />` already in root layout)
 
-The app uses a professional blue color scheme:
+## Environment variables
 
-- **Primary Blue**: `oklch(0.517 0.211 259.773)` - Main brand color
-- **Secondary Blue**: `oklch(0.72 0.096 258.549)` - Accent color
-- **Neutrals**: White, grays, and dark backgrounds
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `NEXT_PUBLIC_API_URL` | Yes (for real data) | API base URL including path prefix (e.g. `http://localhost:3001/api`) |
 
-All colors automatically adjust in dark mode for optimal contrast and readability.
+## Browser support
 
-## Development Guidelines
+Current evergreen releases of Chrome, Edge, Firefox, and Safari.
 
-### Adding New Features
+## Security (high level)
 
-1. **Create API method** in `lib/api-client.ts`
-2. **Build component** using shadcn/ui components
-3. **Use `useAuth()`** for accessing user info and permissions
-4. **Implement error handling** with Sonner toast notifications
-5. **Follow the blue theme** in styling
-
-### Running Tests
-
-```bash
-pnpm test
-```
-
-### Building for Production
-
-```bash
-pnpm build
-pnpm start
-```
-
-## Environment Variables
-
-### Required
-- `NEXT_PUBLIC_API_URL` - Backend API base URL (default: http://localhost:3001/api)
-
-## Browser Support
-
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
-
-## Performance
-
-- **Client-side caching** with API client
-- **Optimized re-renders** with React hooks
-- **Code splitting** with Next.js dynamic imports
-- **Image optimization** with Next.js Image component
-
-## Accessibility
-
-- Semantic HTML elements
-- ARIA labels and roles
-- Keyboard navigation support
-- High contrast color scheme
-- Screen reader friendly
-
-## Security
-
-- **JWT Authentication** - Secure token-based auth
-- **Protected Routes** - Authentication checks on all dashboard pages
-- **Secure Storage** - Tokens stored with appropriate security headers
-- **CSRF Protection** - Implemented via API headers
-- **Input Validation** - All forms validate user input
+- JWT stored in **localStorage**; protect against XSS in any code you ship alongside this app
+- API requests use **Bearer** authentication
+- Dashboard routes are **client-guarded**; always enforce permissions on the server
 
 ## License
 
-Proprietary - EdgeNet Consulting
+Proprietary — EdgeNet Consulting
 
 ## Support
 
 For issues or questions, contact the development team.
-
----
-
-**Built with ❤️ by the EdgeNet Development Team**

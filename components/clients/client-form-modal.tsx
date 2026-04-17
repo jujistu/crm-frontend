@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
@@ -103,6 +104,9 @@ export default function ClientFormModal({
           <DialogTitle>
             {client ? 'Edit Client' : 'Create New Client'}
           </DialogTitle>
+          <DialogDescription className="sr-only">
+            {client ? 'Edit client details' : 'Create a new client'}
+          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
